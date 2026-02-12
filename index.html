@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="mn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💘</text></svg>"
+    />
+    <title>Valentine's Surprise ❤️</title>
+    <style>
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+        background-color: #fff0f3;
+        font-family: "Segoe UI", Arial, sans-serif;
+        overflow: hidden;
+        text-align: center;
+        position: relative;
+      }
+
+      /* Дэвсгэр анимацын сав */
+      .floating-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .floating-item {
+        position: absolute;
+        bottom: -100px;
+        opacity: 0.8;
+        user-select: none;
+        animation: floatUp linear forwards;
+      }
+
+      @keyframes floatUp {
+        0% {
+          transform: translateY(0) translateX(0) rotate(0deg);
+          opacity: 0;
+        }
+        10% {
+          opacity: 0.8;
+        }
+        50% {
+          transform: translateY(-50vh) translateX(25px) rotate(180deg);
+        }
+        90% {
+          opacity: 0.8;
+        }
+        100% {
+          transform: translateY(-120vh) translateX(-25px) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      /* Контент хэсэг */
+      #heart-container,
+      #main-content {
+        position: relative;
+        z-index: 10;
+        background: rgba(255, 240, 243, 0.8);
+        padding: 20px;
+        border-radius: 30px;
+      }
+
+      #heart-container {
+        cursor: pointer;
+        background: none;
+      }
+
+      .heart {
+        background-color: #ff4d6d;
+        height: 120px;
+        width: 120px;
+        position: relative;
+        transform: rotate(-45deg);
+        animation: beat 0.8s infinite alternate;
+        box-shadow: 0 0 30px rgba(255, 77, 109, 0.4);
+        margin: 0 auto;
+      }
+
+      .heart::after,
+      .heart::before {
+        content: "";
+        background-color: #ff4d6d;
+        border-radius: 50%;
+        height: 120px;
+        width: 120px;
+        position: absolute;
+      }
+      .heart::after {
+        top: -60px;
+        left: 0;
+      }
+      .heart::before {
+        left: 60px;
+        top: 0;
+      }
+
+      @keyframes beat {
+        to {
+          transform: scale(1.1) rotate(-45deg);
+        }
+      }
+
+      #main-content {
+        display: none;
+        width: 100%;
+        max-width: 450px;
+        box-sizing: border-box;
+      }
+
+      h1 {
+        color: #590d22;
+        font-size: 1.6rem;
+        margin-bottom: 15px;
+      }
+
+      .image-container {
+        width: 100%;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        background: white;
+        padding: 10px;
+        box-sizing: border-box;
+        margin-bottom: 15px;
+      }
+
+      .image-container img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        border-radius: 15px;
+        display: block;
+      }
+
+      .btn-container {
+        position: relative;
+        height: 80px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 40px;
+      }
+
+      button {
+        padding: 12px 28px;
+        font-size: 1rem;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: 0.2s;
+      }
+
+      #yesBtn {
+        background-color: #ff4d6d;
+        color: white;
+        min-width: 100px;
+      }
+      #noBtn {
+        background-color: #808080;
+        color: white;
+        min-width: 100px;
+        z-index: 100;
+      }
+
+      /* Input-д зориулсан шинэ стиль */
+      #wishInput {
+        width: 80%;
+        padding: 12px;
+        margin: 15px 0;
+        border: 2px solid #ff4d6d;
+        border-radius: 15px;
+        outline: none;
+        font-size: 1rem;
+      }
+
+      .final-screen img {
+        width: 80%;
+        max-width: 250px;
+        border-radius: 15px;
+        margin-top: 15px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="floating-container" id="floating-container"></div>
+
+    <div id="heart-container" onclick="revealInvite()">
+      <div class="heart"></div>
+      <p
+        style="
+          margin-top: 80px;
+          font-weight: bold;
+          color: #ff4d6d;
+          font-size: 1.2rem;
+        "
+      >
+        Зүрхэн дээр дараарай 😘
+      </p>
+    </div>
+
+    <div id="main-content">
+      <h1 id="main-title">Номио, чи миний Валентин болох уу? ♥️🎀</h1>
+      <div id="content-body">
+        <div class="image-container">
+          <img src="invite.png" alt="Our Date" />
+        </div>
+
+        <div class="btn-container">
+          <button id="yesBtn" onclick="sayYes()">ТИЙМ</button>
+          <button id="noBtn" onmouseover="moveNo()" onclick="moveNo()">
+            ҮГҮЙ
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let noCount = 0;
+      let spawnerInterval = 300;
+      let floatDurationMin = 10;
+      let spawnerTimer;
+      let startTime = Date.now();
+
+      function createFloatingItems() {
+        clearInterval(spawnerTimer);
+        const container = document.getElementById("floating-container");
+        const items = ["❤️", "🎈", "💖", "🧸", "🌸", "🌹"];
+
+        spawnerTimer = setInterval(() => {
+          const item = document.createElement("div");
+          item.className = "floating-item";
+          item.innerText = items[Math.floor(Math.random() * items.length)];
+          item.style.left = Math.random() * 100 + "vw";
+          const duration = Math.random() * 5 + floatDurationMin;
+          item.style.animationDuration = duration + "s";
+          item.style.fontSize = Math.random() * 15 + 25 + "px";
+          container.appendChild(item);
+          setTimeout(() => {
+            item.remove();
+          }, duration * 1000);
+        }, spawnerInterval);
+      }
+
+      createFloatingItems();
+
+      function revealInvite() {
+        document.getElementById("heart-container").style.display = "none";
+        document.getElementById("main-content").style.display = "block";
+      }
+
+      function moveNo() {
+        noCount++;
+        const padding = 50;
+        const x = Math.random() * (window.innerWidth - 120 - padding);
+        const y = Math.random() * (window.innerHeight - 50 - padding);
+        const noBtn = document.getElementById("noBtn");
+        noBtn.style.position = "fixed";
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+      }
+
+      // "Тийм" дарахад хүсэл асуух хэсэг харуулна
+      function sayYes() {
+        // Анимацыг хурдлуулах
+        spawnerInterval = 150;
+        floatDurationMin = 3;
+        createFloatingItems();
+
+        document.getElementById("main-title").innerText = "ГАЙХАЛТАЙ! ❤️";
+        document.getElementById("content-body").innerHTML = `
+          <p style="color: #590d22; font-weight: bold;">Валентинаар юу хийвэл гоё гэж бодож байна ?(Керамик урлан, кино үзэх г.м)</p>
+          <input type="text" id="wishInput" placeholder="Энд бичээрэй... 💌">
+          <br>
+          <button id="yesBtn" onclick="sendAllData()">ИЛГЭЭХ</button>
+        `;
+      }
+
+      // Эцсийн мэдээллийг Google Sheet рүү илгээх
+      async function sendAllData() {
+        const wishValue =
+          document.getElementById("wishInput").value || "Юу ч бичээгүй";
+        const scriptURL =
+          "https://script.google.com/macros/s/AKfycbxuOHBkwSkjES33NfYyYieDOzs4fxttol3pMjHmlvmk_SFpWYQSk0N2mLw1xu5Y1p0b/exec"; // Өөрийн линкээ энд тавиарай
+
+        let deviceName = "Unknown Device";
+        try {
+          deviceName = navigator.userAgent.split("(")[1].split(")")[0];
+        } catch (e) {
+          deviceName = navigator.platform;
+        }
+
+        let endTime = Date.now();
+        let timeSpent = Math.floor((endTime - startTime) / 1000);
+
+        const finalData = {
+          noCount: noCount,
+          platform: navigator.platform,
+          device: deviceName,
+          timeSpent: timeSpent,
+          wish: wishValue, // Шинэ нэмэгдсэн "Хүсэл"
+        };
+
+        // Дата илгээх
+        fetch(scriptURL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(finalData),
+        });
+
+        // Талархлын дэлгэц
+        document.getElementById("main-content").innerHTML = `
+          <div class="final-screen">
+              <h1 style="font-size: 2.2rem; color: #ff4d6d;">БАЯРЛАЛАА! 💖</h1>
+              <p style="color: #ff4d6d; font-weight: bold;">Хүслийг чинь хүлээж авлаа. <br>2 сарын 14-нд уулзъя!<br>Loveyaaa ♥️</p>
+              <img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExMHVoOGRnMGMzemthcnJyZTlsMTJlcGlwZmZtODhzenV0Nm03MGhyNyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/xTiTnMhJTwNHChdTZS/giphy.gif" alt="Happy">
+          </div>
+        `;
+      }
+    </script>
+  </body>
+</html>

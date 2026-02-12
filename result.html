@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="mn">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Results ❤️</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        background: #fff0f3;
+        padding: 20px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      th,
+      td {
+        padding: 12px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+      }
+      th {
+        background-color: #ff4d6d;
+        color: white;
+      }
+      tr:hover {
+        background-color: #f1f1f1;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Хариултууд 💌</h2>
+    <table id="resultsTable">
+      <thead>
+        <tr>
+          <th>Хэзээ</th>
+          <th>"Үгүй" дарсан</th>
+          <th>Төхөөрөмж</th>
+          <th>Хугацаа</th>
+          <th>Хүсэл</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+
+    <script>
+      const scriptURL =
+        "https://script.google.com/macros/s/AKfycbxuOHBkwSkjES33NfYyYieDOzs4fxttol3pMjHmlvmk_SFpWYQSk0N2mLw1xu5Y1p0b/exec";
+
+      async function loadData() {
+        try {
+          const response = await fetch(scriptURL);
+          const data = await response.json();
+          const tableBody = document.getElementById("tableBody");
+
+          data.reverse().forEach((row) => {
+            // Хамгийн сүүлийнх нь дээрээ харагдана
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+                        <td>${new Date(row.date).toLocaleString()}</td>
+                        <td>${row.noCount}</td>
+                        <td>${row.device}</td>
+                        <td>${row.timeSpent}</td>
+                        <td>${row.wish}</td>
+                    `;
+            tableBody.appendChild(tr);
+          });
+        } catch (error) {
+          console.error("Алдаа гарлаа:", error);
+        }
+      }
+
+      loadData();
+    </script>
+  </body>
+</html>
